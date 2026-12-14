@@ -7,17 +7,17 @@
     * 
  -->
 
-  <property name="validator.major.version" value="1" />
-  <property name="validator.minor.version" value="6" />
+  <property name="validator.major.version" value="2" />
+  <property name="validator.minor.version" value="0" />
 
   <property name="validator.version"
-    value="${validator.major.version}.${validator.minor.version}.3" />
+    value="${validator.major.version}.${validator.minor.version}.0-tp2" />
 
   <property name="validator.jar"
-    value="validator-${validator.version}-standalone.jar" />
+    value="validator-cli-${validator.version}-standalone.jar" />
 
   <property name="validator.download.url.prefix"
-    value="https://repo1.maven.org/maven2/org/kosit/validator" />
+    value="https://repo1.maven.org/maven2/org/kosit/validator-cli" />
 
   <property name="validator.zip" value="validator-${validator.version}.zip" />
 
@@ -115,7 +115,8 @@
 
   <target name="provide-validator-from-maven-central"
     depends="init, retrieve-validator"
-    description="Provide standalone jar from maven central" />
+    description="Provide standalone jar from maven central" >
+  </target>
 
 
 

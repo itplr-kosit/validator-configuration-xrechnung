@@ -21,7 +21,7 @@
            targetNamespace="http://www.xoev.de/de/validator/framework/1/createreportinput" version="1.0.2"
            elementFormDefault="qualified" attributeFormDefault="unqualified">
 
-    <xs:import namespace="http://www.xoev.de/de/validator/framework/1/scenarios" schemaLocation="scenarios.xsd" />
+    <xs:import namespace="http://www.xoev.de/de/validator/framework/2/scenarios" schemaLocation="scenarios.xsd" />
     <xs:import namespace="http://purl.oclc.org/dsdl/svrl" schemaLocation="svrl-kosit.xsd" />
 
     <xs:element name="createReportInput">

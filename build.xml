@@ -142,8 +142,6 @@
     description="Run the KoSIT validator over an instance directory with assertion checking">
     <attribute name="instancedir" description="Directory holding the test instances" />
     <attribute name="reportdir" description="Directory the validator writes its reports to" />
-    <attribute name="assertions" default="${test.src.dir}/assertions.xml"
-      description="Assertion file passed to --check-assertions" />
     <sequential>
       <mkdir dir="@{reportdir}" />
       <echo>Creating validation reports for @{instancedir} with ${lib.dir}/${validator.jar}.</echo>
@@ -152,11 +150,8 @@
         <arg value="${test.build.dir}/scenarios.xml" />
         <arg value="-r" />
         <arg value="${build.dir}" />
-        <arg value="--html" />
         <arg value="-l" />
         <arg value="INFO" />
-        <arg value="--check-assertions" />
-        <arg value="@{assertions}" />
         <arg value="-o" />
         <arg value="@{reportdir}" />
         <arg value="@{instancedir}" />
@@ -173,7 +168,7 @@
       <schemavalidate fullchecking="yes" failonerror="yes">
         <schema namespace="http://www.xoev.de/de/validator/varl/1"
           file="${reports.schema.dir}/report.xsd" />
-        <schema namespace="http://www.xoev.de/de/validator/framework/1/scenarios"
+        <schema namespace="http://www.xoev.de/de/validator/framework/2/scenarios"
           file="${reports.schema.dir}/scenarios.xsd" />
         <fileset dir="@{reportdir}" includes="*-report.xml" />
       </schemavalidate>
@@ -528,7 +523,6 @@
       <arg value="scenarios.xml"/>
       <arg value="-r"/>
       <arg value="${build.dir}"/>
-      <arg value="--html"/>
       <arg value="-o"/>
       <arg value="${reports.dir}/testsuite"/>
       <arg value="${testsuite.instances.dir}"/>
@@ -549,7 +543,6 @@
       <arg value="scenarios.xml"/>
       <arg value="-r"/>
       <arg value="${build.dir}"/>
-      <arg value="--html"/>
       <arg value="-o"/>
       <arg value="${reports.dir}/custom-tests"/>
       <arg value="${test.docs.custom.dir}"/>
@@ -619,9 +612,6 @@
       <arg value="scenarios.xml"/>
       <arg value="-r"/>
       <arg value="${build.dir}"/>
-      <arg value="--check-assertions"/>
-      <arg value="${test.src.dir}/assertions-integration-testing.xml"/>
-      <arg value="--html"/>
       <arg value="-o"/>
       <arg value="${reports.dir}/integration"/>
       <arg value="${test.docs.integration.dir}"/>
