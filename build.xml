@@ -365,6 +365,7 @@
 
   <target name="retrieve-ubl-schema" depends="init" description="Download UBL schemas to download directory">
     <get src="${ubl.download.url}" dest="${download.dir}" verbose="true" skipexisting="true" usetimestamp="true"/>
+    <get src="https://docs.oasis-open.org/ubl/os-UBL-2.5/UBL-2.5.zip" dest="${download.dir}" verbose="true" skipexisting="true" usetimestamp="true"/>
   </target>
 
   <target name="retrieve-cii-schema" depends="init" description="Download UN/CEFACT CII schemas to download directory">
