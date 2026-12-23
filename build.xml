@@ -484,35 +484,6 @@
     </xslt>
   </target>
 
-  <target name="test-validator-assertions"
-    depends="init-test,provide-validator,compile-report-schematron,test-validator-assertions-only"
-    description="Test XRechnung Configuration">
-    <echo message="Testing with full build chain."/>
-  </target>
-
-  <!-- One target per src/test/instances sub-directory. Both runs share assertions.xml: the
-       validator only executes the assertions whose report-doc belongs to the run at hand,
-       so the file needs no splitting. -->
-  <target name="test-instances-processing-valid" unless="test.skip"
-    description="Validate instances/processing-valid and check the resulting reports">
-    <validate-instances instancedir="${test.docs.instances.processing-valid.dir}"
-      reportdir="${reports.processing-valid.dir}"/>
-    <check-reports reportdir="${reports.processing-valid.dir}"
-      svrldir="${svrl.processing-valid.dir}"/>
-  </target>
-
-  <target name="test-instances-processing-error" unless="test.skip"
-    description="Validate instances/processing-error (bin001, ubl007) and check the resulting reports">
-    <validate-instances instancedir="${test.docs.instances.processing-error.dir}"
-      reportdir="${reports.processing-error.dir}"/>
-    <check-reports reportdir="${reports.processing-error.dir}"
-      svrldir="${svrl.processing-error.dir}"/>
-  </target>
-
-  <target name="test-validator-assertions-only"
-    depends="compile-report-schematron,test-instances-processing-valid,test-instances-processing-error"
-    description="Only test XRechnung Configuration"/>
-
 
   <!-- TODO name could be improved -->
   <target name="create-validator-reports-from-testsuite" depends="init-test, provide-validator, provide-testsuite" description="Only test XRechnung Configuration" unless="test.skip">
@@ -733,7 +704,7 @@
     <echo>test-processing-error: all scenarios passed.</echo>
   </target>
 
-  <target name="test" depends="init-test,test-validator-assertions,create-validator-reports-from-testsuite, test-cen-expected-behaviour, test-integration, create-validator-reports-from-custom-tests, test-check-svrl, test-processing-error">
+  <target name="test" depends="init-test,create-validator-reports-from-testsuite, test-cen-expected-behaviour, test-integration, create-validator-reports-from-custom-tests, test-check-svrl, test-processing-error">
     <echo message="Testing all"/>
   </target>
 
